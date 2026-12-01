@@ -108,6 +108,14 @@ Le montant d'une vente est `prix unitaire × quantité`.
   entre sources. Les lignes rejetées sont isolées dans `data/silver/rejets/` et leur nombre par cause
   est affiché à l'exécution (lieux invalides, événements invalides, ventes invalides, ventes dont
   l'événement n'existe pas).
+- **Volumes entre couches** (`quality.py`) : pour chaque table, on vérifie que
+  *lignes Bronze = lignes Silver + lignes rejetées + doublons supprimés*. Les doublons sont déduits par
+  différence ; un résultat négatif déclenche une anomalie. On vérifie aussi que `ventes_complete` contient autant de ventes que la billetterie nettoyée (le rapprochement n'en perd aucune) et que Gold calcule bien tous les événements.
+- **Cohérence des indicateurs Gold** : le chiffre d'affaires total doit être identique dans les tables par événement, par ville et catégorie et par jour. Même vérification pour le nombre de billets. Aucun taux de remplissage ne doit dépasser 100 %.
+- **Journal d'exécution** : chaque étape, chaque comptage et chaque contrôle (`OK` ou `ANOMALIE`) est écrit dans `logs/pipeline.log`, avec la date et l'heure.
+- **Gestion des erreurs** : `main.py` exécute les étapes dans l'ordre. Si une étape échoue, l'erreur et
+  l'étape concernée sont notées dans le journal et le pipeline s'arrête.
+- **Reprise après échec** : chaque couche lit la précédente sur le disque et écrit avec `overwrite`. Après correction, on relance simplement `python main.py`, sans risque de doublons.
 
 ## 7. Anomalies constatées dans les données
 

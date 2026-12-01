@@ -1,0 +1,13 @@
+2026-11-30 08:37:24,267 - INFO - Début de la couche Bronze
+2026-11-30 08:37:32,440 - INFO - Début de la couche Silver
+2026-11-30 08:37:55,783 - INFO - Début de la couche Gold
+2026-11-30 08:38:03,403 - INFO - Début des contrôles qualité
+2026-11-30 08:38:04,479 - INFO - --- Comparaison des volumes entre couches ---
+2026-11-30 08:38:04,830 - INFO - Billetterie : Bronze 6010 = Silver 5935 + rejets 65 + doublons supprimés 10
+2026-11-30 08:38:05,172 - INFO - Evenements : Bronze 13 = Silver 13 + rejets 0 + doublons supprimés 0
+2026-11-30 08:38:05,430 - INFO - Lieux : Bronze 7 = Silver 7 + rejets 0 + doublons supprimés 0
+2026-11-30 08:38:05,561 - INFO - OK : ventes_complete contient bien toutes les ventes nettoyées (5935)
+2026-11-30 08:38:05,807 - INFO - OK : le chiffre d'affaires est calculé pour les 13 événements
+2026-11-30 08:38:05,923 - INFO - OK : aucun taux de remplissage ne dépasse 100 %
+2026-11-30 08:38:05,923 - INFO - Pipeline terminé avec succès
+2026-11-30 08:38:06,505 - INFO - Closing down clientserver connection
