@@ -21,6 +21,9 @@ pipeline_festivals/
 ├── bronze.py        # ingest_bronze() pour la couche Bronze
 ├── silver.py        # transform_silver() pour la couche Silver
 ├── gold.py        # build_gold() pour la couche Gold 
+├── quality.py    #check_quality() qui fait le contrôle qu'on a rien perdu en terme de données.
+└──logs/
+│    └── pipeline.log
 └── data/
     ├── raw/         # billetterie.csv, evenements.json, lieux.csv
     ├── bronze/      # billetterie/, evenements/, lieux/
@@ -88,7 +91,7 @@ Les lignes rejetées ne sont pas perdues, elles sont écrites dans `data/silver/
 **Rapprochement** : la table `ventes_complete` associe chaque vente à son événement, puis à son lieu.
 
 ### Gold
-Les indicateurs sont calculés à partir de Silver uniquement (`ventes_enrichies` et `evenements_nettoyes`).
+Les indicateurs sont calculés à partir de Silver uniquement (`ventes_complete` et `evenements_nettoyes`).
 
 **Règle commune : seules les ventes au statut `validée` sont comptées.** Les ventes annulées et
 remboursées ne rapportent pas d'argent, les ventes `en_attente` ne sont pas encore confirmées.
@@ -170,3 +173,12 @@ Sur les 12 événements ayant des ventes validées : **419 922 € de chiffre d'
   musique (`E002` et `E009`).
 - Les ventes d'`E013` (36 398 €, 851 billets) sont regroupées sous la ville « Inconnu », car son lieu
   `L999` n'existe pas dans le référentiel des lieux.
+
+## 9. Exploitation en production et rôle d'Apache Airflow
+
+En production, un outil d'orchestration comme Apache Airflow permet d'automatiser et de superviser l'exécution du pipeline dans le temps, au lieu de le lancer manuellement via `main.py`. Il permet notamment de :
+
+- Déclencher le pipeline à heure fixe ou à l'arrivée de nouvelles données.
+- Respecter l'ordre d'exécution et les dépendances entre les étapes (Bronze, Silver, Gold et contrôles qualité).
+- Relancer automatiquement un traitement en cas d'échec.
+- Suivre les exécutions, les erreurs et les journaux pour garantir la disponibilité et la fiabilité des données.
